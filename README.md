@@ -1,7 +1,8 @@
 # Misha Huseinov — portfolio
 
-Personal portfolio site (English / Norsk): skills with progress, projects, learning path and contacts.
+Personal portfolio site (English / Norsk) and a home for my projects.
 
-Live: https://mishacek0.github.io/
+- **Live site:** https://mishacek0.github.io/portfolio/
+- **Projects:** [projects/](projects/) — one folder per project
 
-Plain HTML, CSS and JavaScript — no build step.
+The site is plain HTML, CSS and JavaScript (no build step); it lives in the repository root.
