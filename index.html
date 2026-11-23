@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misha — backend developer · Velg språk / Choose language</title>
+<meta name="description" content="Misha's portfolio: backend with Python and FastAPI. / Mishas portefølje: backend med Python og FastAPI.">
+<meta property="og:title" content="Misha — backend developer">
+<meta property="og:description" content="Python · FastAPI · SQL. Norsk / English.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A5CFF'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* стартовая страница: полностью белая, по центру две кнопки */
+  body.splash{background:#fff;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden}
+  .pick{position:relative;z-index:1;text-align:center;padding:24px}
+  .pick .logo{display:inline-block;font-size:22px;margin-bottom:34px;opacity:0;animation:up .7s .1s ease forwards}
+  .pick .hint{font:400 13px 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:22px;opacity:0;animation:up .7s .25s ease forwards}
+  .langs{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+  .lbtn{position:relative;min-width:190px;padding:20px 34px;border-radius:18px;border:1.5px solid rgba(10,92,255,.35);
+    background:rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    font:800 22px 'Inter',sans-serif;color:var(--text);cursor:pointer;overflow:hidden;
+    opacity:0;animation:up .7s ease forwards;transition:transform .25s,border-color .25s,box-shadow .25s,color .25s}
+  .lbtn:nth-child(1){animation-delay:.4s}.lbtn:nth-child(2){animation-delay:.55s}
+  .lbtn small{display:block;font:400 12px 'JetBrains Mono',monospace;color:var(--muted);margin-top:6px;transition:color .25s}
+  .lbtn::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(125,249,255,.45) 50%,transparent 70%);
+    transform:translateX(-110%);transition:transform .7s}
+  .lbtn:hover,.lbtn:focus-visible{transform:translateY(-3px);border-color:var(--acc);color:var(--acc);
+    box-shadow:0 0 0 4px rgba(10,92,255,.08),0 10px 30px rgba(10,92,255,.18),0 0 24px rgba(125,249,255,.55)}
+  .lbtn:hover small{color:var(--teal)}
+  .lbtn:hover::before{transform:translateX(110%)}
+  .lbtn:focus-visible{outline:none}
+  .lbtn.chosen{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .lbtn.chosen small{color:#fff}
+  .keys{margin-top:26px;font:400 12px 'JetBrains Mono',monospace;color:#9AA0AE;opacity:0;animation:up .7s .8s ease forwards}
+  .keys b{display:inline-block;border:1px solid #D8DAE0;border-radius:5px;padding:0 6px;margin:0 2px;color:var(--muted)}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  /* белая вспышка при переходе на сайт */
+  .flash{position:fixed;inset:0;background:#fff;z-index:50;opacity:0;pointer-events:none;transition:opacity .45s}
+  .flash.go{opacity:1}
+  @media(max-width:480px){.lbtn{min-width:0;width:100%}.langs{flex-direction:column;gap:14px}.keys{display:none}}
+  @media (pointer:coarse){.keys{display:none}}
+</style>
+</head>
+<body class="splash">
+<canvas id="digits" aria-hidden="true"></canvas>
+<div class="c-ring" aria-hidden="true"></div><div class="c-dot" aria-hidden="true"></div>
+
+<main class="pick">
+  <div class="logo">misha<span>.dev</span></div>
+  <p class="hint">Velg språk · Choose language</p>
+  <div class="langs">
+    <button class="lbtn" type="button" data-l="no" lang="nb">Norsk<small>nettsiden på norsk</small></button>
+    <button class="lbtn" type="button" data-l="en" lang="en">English<small>site in English</small></button>
+  </div>
+  <p class="keys">tast / press <b>N</b> · <b>E</b></p>
+</main>
+<div class="flash"></div>
+
+<noscript><p class="noscript"><a href="site.html?lang=no">Norsk</a> · <a href="site.html?lang=en">English</a></p></noscript>
+
+<script>window.FX_OPTS = { maxA: .2 };   /* на белой странице цифры чуть ярче */</script>
+<script src="js/fx.js"></script>
+<script>
+  /* выбор языка → запоминаем → плавно уходим на сайт */
+  function go(l) {
+    try { localStorage.setItem('lang', l); } catch {}
+    document.querySelector(`.lbtn[data-l="${l}"]`).classList.add('chosen');
+    document.querySelector('.flash').classList.add('go');
+    setTimeout(() => location.href = 'site.html?lang=' + l, 450);
+  }
+  document.querySelectorAll('.lbtn').forEach(b => b.addEventListener('click', () => go(b.dataset.l)));
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'n') go('no'); else if (k === 'e') go('en');
+  });
+  /* кнопка «назад» из сайта: убрать белую вспышку, если страница взята из кэша */
+  addEventListener('pageshow', e => { if (e.persisted) {
+    document.querySelector('.flash').classList.remove('go');
+    document.querySelectorAll('.lbtn').forEach(b => b.classList.remove('chosen'));
+  }});
+</script>
+</body>
+</html>

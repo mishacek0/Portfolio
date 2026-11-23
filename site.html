@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misha — backend developer</title>
+<meta name="description" content="Misha's portfolio: backend with Python and FastAPI. Skills, projects, learning path.">
+<meta property="og:title" content="Misha — backend developer">
+<meta property="og:description" content="Python · FastAPI · SQL. Skills and projects.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A5CFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A5CFF'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#about" data-i18n="skip"></a>
+<canvas id="digits" aria-hidden="true"></canvas>
+<div class="c-ring" aria-hidden="true"></div><div class="c-dot" aria-hidden="true"></div>
+
+<nav><div class="wrap"><a class="logo" href="#">misha<span>.dev</span></a>
+<ul>
+ <li><a href="#about" data-i18n="nAbout"></a></li><li><a href="#skills" data-i18n="nSkills"></a></li><li><a href="#projects" data-i18n="nProjects"></a></li>
+ <li><a href="#path" data-i18n="nPath"></a></li><li><a href="#resume" data-i18n="nResume"></a></li><li><a href="#contact" data-i18n="nContact"></a></li>
+</ul>
+<div class="nav-r">
+ <div class="lang" id="lang" role="group"><button type="button" data-l="no">NO</button><button type="button" data-l="en">EN</button></div>
+ <button class="burger" aria-expanded="false"><i></i></button>
+</div></div></nav>
+
+<main>
+<header class="hero"><div class="wrap">
+ <span class="tag mono" id="status"></span>
+ <h1><span data-i18n="hi"></span> <span id="h-name"></span> —<span class="aim" data-i18n="aim"></span><em id="rotate"></em></h1>
+ <p id="tagline"></p>
+ <a class="btn main" href="#projects" data-i18n="btnProjects"></a><a class="btn ghost" href="#contact" data-i18n="btnContact"></a>
+ <div class="stats">
+  <div><b class="count" id="st-skills">0</b><span data-i18n="stSkills"></span></div>
+  <div><b class="count" id="st-proj">0</b><span data-i18n="stProj"></span></div>
+  <div><b id="st-goal"></b><span id="st-goal-note"></span></div>
+ </div>
+</div></header>
+
+<section id="about"><div class="wrap reveal"><div class="about">
+ <div class="photo" id="photo"></div>
+ <div>
+  <h2 class="h2"><small>about</small><span data-i18n="aboutH"></span></h2>
+  <div id="about-text"></div>
+  <div class="facts" id="facts"></div>
+ </div>
+</div></div></section>
+
+<section id="skills"><div class="wrap">
+ <div class="reveal"><h2 class="h2"><small>skills</small><span data-i18n="skillsH"></span></h2><p class="sub"><span data-i18n="skillsSub"></span> <span id="updated"></span></p><p class="growth" id="growth"></p></div>
+ <div class="filters" id="filters" role="tablist"></div>
+ <div class="grid" id="skillGrid"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <div class="reveal"><h2 class="h2"><small>projects</small><span data-i18n="projH"></span></h2><p class="sub" data-i18n="projSub"></p></div>
+ <div class="grid" id="projGrid"></div>
+</div></section>
+
+<section id="path"><div class="wrap reveal">
+ <h2 class="h2"><small>roadmap</small><span data-i18n="pathH"></span></h2><p class="sub" data-i18n="pathSub"></p>
+ <div class="plan-box" id="planBox"></div>
+ <div class="tl" id="timeline"></div>
+ <p class="tl-upd mono" id="pathUpd"></p>
+</div></section>
+
+<section id="resume"><div class="wrap reveal">
+ <h2 class="h2"><small>resume</small><span data-i18n="resumeH"></span></h2><p class="sub" data-i18n="resumeSub"></p>
+ <div class="resume">
+  <div class="card"><h3 class="r-h" data-i18n="rExp"></h3><div id="r-items"></div></div>
+  <div class="card r-side">
+   <h3 class="r-h" data-i18n="rLang"></h3><ul class="r-lang" id="r-lang"></ul>
+   <h3 class="r-h" data-i18n="rStack"></h3><div class="chips" id="r-stack"></div>
+   <a class="btn main r-btn" id="cv" href="#" download data-i18n="cv"></a>
+  </div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap reveal"><div class="contact">
+ <h2 class="h2" data-i18n="contactH"></h2><p class="sub" style="margin:0" data-i18n="contactSub"></p>
+ <div class="socials" id="socials"></div>
+ <a class="btn main" id="mail" href="#" data-i18n="write"></a><button class="btn ghost" id="copy" type="button" data-i18n="copy"></button>
+</div></div></section>
+</main>
+
+<footer><div class="wrap foot">
+ <span>© <span id="year"></span> <span id="f-name"></span> · <span data-i18n="made"></span></span>
+ <span class="mono"><span data-i18n="fUpd"></span> <span id="f-upd"></span></span>
+</div></footer>
+
+<button class="top">↑</button>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p class="noscript">This site needs JavaScript. / Denne siden trenger JavaScript.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/roadmap.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
