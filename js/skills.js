@@ -18,7 +18,7 @@ window.SKILLS = [
   {
     "name": "Python", "group": "lang", "now": true,
     "can": {"en": "Functions, dicts and lists, writing API handlers with some help", "no": "Funksjoner, dict og lister, skriver API-handlere med litt hjelp"},
-    "history": [["2026-11-19", 15], ["2026-11-21", 16]]
+    "history": [["2026-11-19", 15], ["2026-11-21", 16], ["2026-12-09", 18]]
   },
   {
     "name": "HTTP & REST API", "group": "tools", "now": true,
@@ -32,8 +32,8 @@ window.SKILLS = [
   },
   {
     "name": "OOP (classes & objects)", "group": "lang", "now": true,
-    "can": {"en": "Classes and objects, __init__ & self, methods, inheritance (why Task(BaseModel) works)", "no": "Klasser og objekter, __init__ og self, metoder, arv (hvorfor Task(BaseModel) fungerer)"},
-    "history": [["2026-11-20", 2], ["2026-11-21", 4]]
+    "can": {"en": "Classes and objects, __init__ & self, methods with return values, inheritance and super() (why Task(BaseModel) works)", "no": "Klasser og objekter, __init__ og self, metoder med returverdier, arv og super() (hvorfor Task(BaseModel) fungerer)"},
+    "history": [["2026-11-20", 2], ["2026-11-21", 4], ["2026-12-09", 9]]
   },
   {
     "name": "Git & GitHub", "group": "tools", "now": false, "starts": "2026-12",

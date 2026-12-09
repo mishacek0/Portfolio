@@ -23,7 +23,7 @@ window.ROADMAP = {
       title: { en: "Flask: first web app (login & registration) → moved on to FastAPI", no: "Flask: første webapp (innlogging og registrering) → videre til FastAPI" },
       topics: ["routes", "HTML forms", "request.form", "JSON file storage"] },
 
-    { id: "2026-11", state: "current", progress: 70, weight: true,
+    { id: "2026-11", state: "current", progress: 75, weight: true,
       when: { en: "November 2026", no: "November 2026" },
       title: { en: "HTTP, API basics, OOP & first FastAPI project", no: "HTTP, API-grunnlag, OOP og første FastAPI-prosjekt" },
       topics: ["HTTP methods", "status codes", "JSON", "path & query params", "classes & OOP", "Pydantic", "404 handling"] },
