@@ -9,7 +9,7 @@
      weight   — входит ли этап в общий % плана 2026–2027 (true/false)
    ===================================================================== */
 window.ROADMAP = {
-  updated: "2026-11-21",
+  updated: "2026-12-09",
   goal: { en: "Junior+ backend / full-stack developer (Python & C#)", no: "Junior+ backend- / fullstack-utvikler (Python og C#)", date: "2027-12-31" },
   stages: [
     { id: "python-basics", state: "done", progress: 100, weight: false,
